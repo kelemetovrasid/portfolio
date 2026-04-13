@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расид Келеметов — RevOps-стратег для B2B</title>
+<meta name="description" content="Строю управляемую воронку: от первого касания до денег в кассе. Аудит, стратегия, KPI, масштаб — за 90 дней.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+
+/* ===== DESIGN TOKENS ===== */
+:root{
+  --bg-deep:#06080b;
+  --bg-mid:#0d1218;
+  --bg-card:rgba(13,18,24,0.65);
+  --ink:#e8eaee;
+  --ink-dim:#8b919c;
+  --accent:#c4a35a;
+  --accent-glow:rgba(196,163,90,0.22);
+  --success:#64d2a3;
+  --danger:#f87171;
+  --line:rgba(232,234,238,0.08);
+  --font-display:'Literata',Georgia,serif;
+  --font-body:'IBM Plex Sans','Segoe UI',sans-serif;
+  --radius:12px;
+  --radius-sm:8px;
+  --radius-lg:20px;
+}
+
+/* ===== BASE ===== */
+body{
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--bg-deep);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== BACKGROUND EFFECTS ===== */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 70%);
+  pointer-events:none;
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:0;
+  opacity:0.03;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+/* ===== GLOW ORBS ===== */
+.glow-orb{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  filter:blur(100px);
+}
+.glow-orb--gold{
+  background:var(--accent-glow);
+  width:500px;height:500px;
+}
+.glow-orb--blue{
+  background:rgba(96,165,250,0.08);
+  width:400px;height:400px;
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  position:relative;
+  z-index:1;
+}
+section{
+  padding:64px 0;
+  position:relative;
+  contain:layout style;
+}
+@media(min-width:768px){
+  .container{padding:0 48px}
+  section{padding:96px 0}
+}
+@media(min-width:1024px){
+  .container{padding:0 64px}
+}
+
+/* ===== TYPOGRAPHY ===== */
+.display{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:2.5rem;
+  line-height:1.12;
+  letter-spacing:-0.02em;
+}
+h2,.h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.5rem;
+  line-height:1.25;
+  letter-spacing:-0.01em;
+}
+.label{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+}
+@media(min-width:768px){
+  .display{font-size:3.5rem}
+  h2,.h2{font-size:2rem}
+}
+
+/* ===== NAVIGATION ===== */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  transition:background 0.3s,backdrop-filter 0.3s;
+}
+.nav--scrolled{
+  background:rgba(6,8,11,0.82);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.nav__inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.nav__logo{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.25rem;
+  color:var(--accent);
+}
+.nav__cta{
+  padding:10px 20px;
+  background:var(--accent);
+  color:var(--bg-deep);
+  border-radius:var(--radius-sm);
+  font-weight:600;
+  font-size:0.875rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.nav__cta:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 24px var(--accent-glow);
+}
+.nav__badges{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+.nav__badge-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--line);
+  border:1px solid rgba(232,234,238,0.15);
+  transition:background 0.4s,box-shadow 0.4s;
+}
+.nav__badge-dot--earned{
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent-glow);
+}
+
+/* Progress bar */
+.progress-bar{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:101;
+  height:3px;
+  background:rgba(232,234,238,0.06);
+}
+.progress-bar__fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--success));
+  transition:width 0.15s ease-out;
+}
+.progress-bar__level{
+  position:fixed;
+  top:6px;left:24px;
+  z-index:102;
+  opacity:0;
+  transition:opacity 0.4s;
+  pointer-events:none;
+}
+.nav--scrolled ~ .progress-bar__level,
+.progress-bar__level--visible{
+  opacity:1;
+}
+
+@media(max-width:767px){
+  .nav__badges{display:none}
+}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:16px 32px;
+  border-radius:var(--radius);
+  font-weight:600;
+  font-size:1rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+  min-height:48px;
+  min-width:44px;
+}
+.btn--primary{
+  background:var(--accent);
+  color:var(--bg-deep);
+}
+.btn--primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px var(--accent-glow);
+}
+.btn--ghost{
+  border:1px solid rgba(232,234,238,0.15);
+  color:var(--ink);
+}
+.btn--ghost:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.btn--pulse{
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 var(--accent-glow)}
+  50%{box-shadow:0 0 0 12px transparent}
+}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+  transition-delay:var(--delay,0s);
+}
+.reveal--left{transform:translateX(-30px)}
+.reveal--right{transform:translateX(30px)}
+.reveal--scale{transform:scale(0.92)}
+.reveal--visible{
+  opacity:1;
+  transform:translateY(0) translateX(0) scale(1);
+}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ===== SECTION 1: HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:80px;
+  overflow:hidden;
+}
+.hero .glow-orb--gold{
+  top:-150px;right:-200px;
+}
+.hero__badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:100px;
+  border:1px solid rgba(196,163,90,0.25);
+  background:rgba(196,163,90,0.06);
+  color:var(--accent);
+  margin-bottom:24px;
+}
+.hero__badge::before{
+  content:'';
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--accent);
+  animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero__title{
+  margin-bottom:24px;
+  max-width:720px;
+}
+.hero__subtitle{
+  color:var(--ink-dim);
+  font-size:1.125rem;
+  max-width:560px;
+  margin-bottom:40px;
+  line-height:1.65;
+}
+.hero__cta{margin-bottom:48px}
+.hero__stats{
+  display:flex;
+  gap:32px;
+  flex-wrap:wrap;
+}
+.hero__stat-value{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.5rem;
+  color:var(--accent);
+}
+.hero__stat-label{
+  font-size:0.8125rem;
+  color:var(--ink-dim);
+  margin-top:4px;
+}
+
+/* ===== SECTION 2: PROBLEMS ===== */
+.problems__grid{
+  display:grid;
+  gap:16px;
+  margin-top:40px;
+}
+.problem-card{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.problem-card__bar{
+  width:4px;
+  min-height:100%;
+  border-radius:4px;
+  background:var(--danger);
+  flex-shrink:0;
+  align-self:stretch;
+}
+.problem-card__content h3{
+  font-weight:600;
+  font-size:1rem;
+  margin-bottom:4px;
+}
+.problem-card__content p{
+  color:var(--ink-dim);
+  font-size:0.875rem;
+}
+
+/* ===== SECTION 3: METHODOLOGY ===== */
+.timeline{
+  margin-top:48px;
+  position:relative;
+}
+.timeline__line{
+  position:absolute;
+  left:15px;
+  top:0;bottom:0;
+  width:2px;
+  background:var(--line);
+}
+.timeline__line-fill{
+  width:100%;
+  height:0%;
+  background:var(--accent);
+  transition:height 0.6s ease-out;
+  border-radius:2px;
+}
+.timeline__step{
+  position:relative;
+  padding-left:48px;
+  padding-bottom:48px;
+}
+.timeline__step:last-child{padding-bottom:0}
+.timeline__node{
+  position:absolute;
+  left:4px;top:0;
+  width:24px;height:24px;
+  border-radius:50%;
+  border:2px solid var(--line);
+  background:var(--bg-deep);
+  z-index:2;
+  transition:border-color 0.4s,background 0.4s,box-shadow 0.4s;
+}
+.timeline__step--active .timeline__node{
+  border-color:var(--accent);
+  background:var(--accent);
+  box-shadow:0 0 16px var(--accent-glow);
+}
+.timeline__period{
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.timeline__title{
+  font-weight:600;
+  font-size:1.125rem;
+  margin-bottom:8px;
+}
+.timeline__desc{
+  color:var(--ink-dim);
+  font-size:0.875rem;
+  line-height:1.6;
+}
+
+@media(min-width:1024px){
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:32px;
+  }
+  .timeline__line{display:none}
+  .timeline__step{
+    padding-left:0;
+    padding-bottom:0;
+    padding-top:48px;
+    text-align:center;
+  }
+  .timeline__node{
+    left:50%;top:0;
+    transform:translateX(-50%);
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    top:12px;
+    left:12.5%;right:12.5%;
+    height:2px;
+    background:var(--line);
+  }
+}
+
+/* ===== SECTION 4: CASES ===== */
+.cases__grid{
+  display:grid;
+  gap:20px;
+  margin-top:40px;
+}
+.case-card{
+  overflow:hidden;
+  transition:border-color 0.3s;
+}
+.case-card:hover{border-color:rgba(196,163,90,0.25)}
+.case-card__header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  cursor:pointer;
+  gap:16px;
+}
+.case-card__tag{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:100px;
+  background:rgba(196,163,90,0.1);
+  color:var(--accent);
+  font-size:0.75rem;
+  font-weight:600;
+  margin-bottom:12px;
+}
+.case-card__header h3{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.125rem;
+}
+.case-card__toggle{
+  width:32px;height:32px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:transform 0.3s,border-color 0.3s;
+  font-size:1.25rem;
+  color:var(--ink-dim);
+}
+.case-card--open .case-card__toggle{
+  transform:rotate(45deg);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.case-card__body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s ease;
+}
+.case-card--open .case-card__body{
+  max-height:600px;
+}
+.case-card__details{
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  margin-top:20px;
+}
+.case-card__row{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:8px;
+  margin-bottom:12px;
+  font-size:0.875rem;
+}
+.case-card__row-label{
+  color:var(--ink-dim);
+  font-weight:600;
+}
+.case-card__metrics{
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.metric{text-align:center}
+.metric__value{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.5rem;
+  color:var(--success);
+}
+.metric__label{
+  font-size:0.75rem;
+  color:var(--ink-dim);
+  margin-top:2px;
+}
+
+/* Mini cards */
+.cases__mini{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:20px;
+}
+.mini-card{
+  padding:16px;
+  font-size:0.875rem;
+}
+.mini-card__title{
+  font-weight:600;
+  margin-bottom:4px;
+}
+.mini-card__desc{
+  color:var(--ink-dim);
+  font-size:0.8125rem;
+}
+
+@media(min-width:768px){
+  .cases__grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== SECTION: EXPERIENCE ===== */
+.exp-timeline{
+  margin-top:40px;
+  position:relative;
+  padding-left:28px;
+}
+.exp-timeline::before{
+  content:'';
+  position:absolute;
+  left:7px;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(180deg,var(--accent),var(--line) 80%);
+}
+.exp-item{
+  position:relative;
+  padding-bottom:32px;
+}
+.exp-item:last-child{padding-bottom:0}
+.exp-item__dot{
+  position:absolute;
+  left:-28px;top:4px;
+  width:16px;height:16px;
+  border-radius:50%;
+  border:2px solid var(--accent);
+  background:var(--bg-deep);
+  z-index:2;
+}
+.exp-item__header{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.exp-item__company{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.0625rem;
+}
+.exp-item__role{
+  font-size:0.8125rem;
+  color:var(--accent);
+  font-weight:600;
+}
+.exp-item__period{
+  font-size:0.75rem;
+  color:var(--ink-dim);
+}
+.exp-item__desc{
+  color:var(--ink-dim);
+  font-size:0.875rem;
+  line-height:1.6;
+}
+.exp-item__tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.exp-item__tag{
+  padding:3px 10px;
+  border-radius:100px;
+  border:1px solid var(--line);
+  font-size:0.7rem;
+  color:var(--ink-dim);
+  font-weight:500;
+}
+.exp-stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:40px;
+}
+.exp-stat{
+  text-align:center;
+  padding:20px 16px;
+}
+.exp-stat__value{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.75rem;
+  color:var(--accent);
+}
+.exp-stat__label{
+  font-size:0.8125rem;
+  color:var(--ink-dim);
+  margin-top:4px;
+}
+@media(min-width:768px){
+  .exp-stats{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ===== SECTION 5: PACKAGES ===== */
+.packages__grid{
+  display:grid;
+  gap:20px;
+  margin-top:40px;
+}
+.package-card{
+  position:relative;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.package-card:hover{
+  border-color:rgba(196,163,90,0.2);
+  transform:translateY(-4px);
+}
+.package-card--featured{
+  border-color:rgba(196,163,90,0.3);
+  box-shadow:0 0 48px -12px var(--accent-glow);
+}
+.package-card--featured::before{
+  content:'';
+  position:absolute;
+  inset:-1px;
+  border-radius:var(--radius);
+  padding:1px;
+  background:linear-gradient(135deg,var(--accent),transparent 60%);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  -webkit-mask-composite:xor;
+  pointer-events:none;
+}
+.package-card__recommend{
+  display:inline-block;
+  padding:4px 12px;
+  background:var(--accent);
+  color:var(--bg-deep);
+  border-radius:100px;
+  font-size:0.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:12px;
+}
+.package-card__name{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.25rem;
+  margin-bottom:8px;
+}
+.package-card__price{
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.package-card__price span{
+  font-size:0.875rem;
+  font-weight:400;
+  color:var(--ink-dim);
+}
+.package-card__desc{
+  color:var(--ink-dim);
+  font-size:0.875rem;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
+@media(min-width:768px){
+  .packages__grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== SECTION 6: QUIZ ===== */
+.quiz{
+  background:var(--bg-mid);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  padding:32px 24px;
+  max-width:640px;
+  margin:40px auto 0;
+}
+.quiz__progress{
+  display:flex;
+  gap:6px;
+  margin-bottom:32px;
+}
+.quiz__progress-step{
+  flex:1;
+  height:4px;
+  border-radius:4px;
+  background:var(--line);
+  transition:background 0.3s;
+}
+.quiz__progress-step--done{background:var(--accent)}
+.quiz__progress-step--active{background:rgba(196,163,90,0.4)}
+.quiz__question{
+  display:none;
+  animation:slideIn 0.4s ease;
+}
+.quiz__question--active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.quiz__q-text{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.125rem;
+  margin-bottom:24px;
+}
+.quiz__q-number{
+  color:var(--accent);
+  font-size:0.8125rem;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.quiz__options{display:grid;gap:10px}
+.quiz__option{
+  padding:14px 18px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  text-align:left;
+  font-size:0.9375rem;
+  transition:border-color 0.2s,background 0.2s;
+  width:100%;
+}
+.quiz__option:hover{
+  border-color:var(--accent);
+  background:rgba(196,163,90,0.04);
+}
+.quiz__option--selected{
+  border-color:var(--accent);
+  background:rgba(196,163,90,0.1);
+}
+
+/* Quiz result */
+.quiz__result{
+  display:none;
+  text-align:center;
+  animation:slideIn 0.5s ease;
+}
+.quiz__result--visible{display:block}
+.quiz__result-score{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:3rem;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+.quiz__result-label{
+  font-size:1.25rem;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.quiz__result-desc{
+  color:var(--ink-dim);
+  margin-bottom:24px;
+  font-size:0.9375rem;
+}
+.quiz__result-rec{
+  padding:16px;
+  border-radius:var(--radius-sm);
+  border:1px solid rgba(196,163,90,0.2);
+  background:rgba(196,163,90,0.04);
+  margin-bottom:24px;
+  font-size:0.9375rem;
+}
+.quiz__computing{
+  display:none;
+  text-align:center;
+  padding:40px 0;
+}
+.quiz__computing--visible{display:block}
+.quiz__computing-text{
+  color:var(--ink-dim);
+  margin-top:16px;
+}
+.quiz__spinner{
+  width:48px;height:48px;
+  border:3px solid var(--line);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  margin:0 auto;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== SECTION 7: TOOLS ===== */
+.tools__grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:32px;
+}
+.tool-pill{
+  padding:10px 18px;
+  border-radius:100px;
+  border:1px solid var(--line);
+  font-size:0.8125rem;
+  font-weight:500;
+  color:var(--ink-dim);
+  transition:border-color 0.3s,color 0.3s;
+  background:var(--bg-card);
+}
+.tool-pill:hover{
+  border-color:var(--accent);
+  color:var(--ink);
+}
+
+/* ===== SECTION 8: FINAL CTA ===== */
+.final-cta{
+  text-align:center;
+  padding:96px 0;
+  position:relative;
+  overflow:hidden;
+}
+.final-cta .glow-orb--gold{
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  opacity:0.5;
+}
+.final-cta__title{
+  margin-bottom:16px;
+}
+.final-cta__text{
+  color:var(--ink-dim);
+  font-size:1.125rem;
+  max-width:480px;
+  margin:0 auto 32px;
+}
+.final-cta__badges{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+.final-cta__badge-item{
+  padding:8px 16px;
+  border-radius:100px;
+  border:1px solid var(--line);
+  font-size:0.8125rem;
+  color:var(--ink-dim);
+  transition:all 0.4s;
+}
+.final-cta__badge-item--earned{
+  border-color:var(--accent);
+  color:var(--accent);
+  background:rgba(196,163,90,0.06);
+}
+
+/* ===== CONFETTI ===== */
+.confetti-container{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:200;
+  display:none;
+}
+.confetti-container--active{display:block}
+.confetti-piece{
+  position:absolute;
+  width:10px;height:10px;
+  top:-20px;
+  animation:confettiFall var(--fall-duration,3s) linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* ===== BADGE OVERLAY ===== */
+.badge-overlay{
+  position:fixed;
+  bottom:24px;left:50%;
+  transform:translateX(-50%) scale(0);
+  z-index:150;
+  padding:12px 24px;
+  border-radius:100px;
+  background:var(--bg-mid);
+  border:1px solid var(--accent);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4),0 0 24px var(--accent-glow);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  font-size:0.875rem;
+  transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1),opacity 0.3s;
+  opacity:0;
+  white-space:nowrap;
+}
+.badge-overlay--visible{
+  transform:translateX(-50%) scale(1);
+  opacity:1;
+}
+.badge-overlay__icon{
+  color:var(--accent);
+  font-size:1.125rem;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  border-top:1px solid var(--line);
+  padding:32px 0;
+  text-align:center;
+  color:var(--ink-dim);
+  font-size:0.8125rem;
+  position:relative;
+  z-index:1;
+}
+.footer a{
+  color:var(--accent);
+  transition:opacity 0.2s;
+}
+.footer a:hover{opacity:0.7}
+
+/* ===== SECTION BADGE ===== */
+.section-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 14px;
+  border-radius:100px;
+  background:rgba(100,210,163,0.08);
+  border:1px solid rgba(100,210,163,0.2);
+  color:var(--success);
+  font-size:0.8125rem;
+  font-weight:600;
+  margin-top:24px;
+  opacity:0;
+  transform:scale(0.8);
+  transition:opacity 0.4s,transform 0.4s;
+}
+.section-badge--visible{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ===== UTILITY ===== */
+.text-accent{color:var(--accent)}
+.text-dim{color:var(--ink-dim)}
+.text-success{color:var(--success)}
+.text-center{text-align:center}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.mt-32{margin-top:32px}
+.mt-40{margin-top:40px}
+.mt-48{margin-top:48px}
+</style>
+</head>
+<body>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-bar"><div class="progress-bar__fill" id="progressFill"></div></div>
+<div class="progress-bar__level label text-accent" id="progressLevel">Знакомство</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <div class="nav__logo">RK</div>
+    <div class="nav__badges" id="navBadges">
+      <div class="nav__badge-dot" data-badge="0"></div>
+      <div class="nav__badge-dot" data-badge="1"></div>
+      <div class="nav__badge-dot" data-badge="2"></div>
+      <div class="nav__badge-dot" data-badge="3"></div>
+      <div class="nav__badge-dot" data-badge="4"></div>
+    </div>
+    <a href="https://t.me/rasidkelemetov" target="_blank" rel="noopener noreferrer" class="nav__cta">Диагностика</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="glow-orb glow-orb--gold"></div>
+  <div class="container">
+    <div class="hero__badge reveal" style="--delay:0s">
+      <span class="label">RevOps-стратег для B2B</span>
+    </div>
+    <h1 class="display hero__title reveal" style="--delay:0.15s">
+      Выручка растёт через систему, а&nbsp;не&nbsp;через &laquo;ещё больше лидов&raquo;
+    </h1>
+    <p class="hero__subtitle reveal" style="--delay:0.3s">
+      Строю управляемую воронку: от первого касания до денег в кассе. Аудит, стратегия, KPI, масштаб — за 90 дней.
+    </p>
+    <div class="hero__cta reveal" style="--delay:0.45s">
+      <a href="https://t.me/rasidkelemetov" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--pulse">Записаться на бесплатную диагностику</a>
+    </div>
+    <div class="hero__stats reveal" style="--delay:0.6s">
+      <div>
+        <div class="hero__stat-value">10+</div>
+        <div class="hero__stat-label">проектов</div>
+      </div>
+      <div>
+        <div class="hero__stat-value">1000+</div>
+        <div class="hero__stat-label">заявок в каждом проекте</div>
+      </div>
+      <div>
+        <div class="hero__stat-value">90</div>
+        <div class="hero__stat-label">дней до результата</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMS ===== -->
+<section id="problems">
+  <div class="container">
+    <p class="label text-accent reveal">Знакомая ситуация?</p>
+    <h2 class="mt-16 reveal" style="--delay:0.1s">Если хотя бы одно — вам&nbsp;сюда</h2>
+    <div class="problems__grid">
+      <div class="card problem-card reveal--left reveal" style="--delay:0.15s">
+        <div class="problem-card__bar"></div>
+        <div class="problem-card__content">
+          <h3>Лиды есть, а сделок нет</h3>
+          <p>Воронка как чёрная дыра — лиды входят и пропадают. Нет понимания, где теряются деньги.</p>
+        </div>
+      </div>
+      <div class="card problem-card reveal--left reveal" style="--delay:0.25s">
+        <div class="problem-card__bar"></div>
+        <div class="problem-card__content">
+          <h3>CRM ведётся «кое-как»</h3>
+          <p>Нет SLA на ответ, нет учёта отказов, менеджеры не заполняют обязательные поля.</p>
+        </div>
+      </div>
+      <div class="card problem-card reveal--left reveal" style="--delay:0.35s">
+        <div class="problem-card__bar"></div>
+        <div class="problem-card__content">
+          <h3>Маркетинг отчитывается охватами</h3>
+          <p>Красивые отчёты по просмотрам и кликам. До выручки — пропасть.</p>
+        </div>
+      </div>
+      <div class="card problem-card reveal--left reveal" style="--delay:0.45s">
+        <div class="problem-card__bar"></div>
+        <div class="problem-card__content">
+          <h3>Подрядчик сменился третий раз</h3>
+          <p>Деньги потрачены, прогноза нет. Каждый новый начинает с нуля.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-badge" id="badge-problems">&#10003; Проблема опознана</div>
+  </div>
+</section>
+
+<!-- ===== METHODOLOGY ===== -->
+<section id="methodology" style="background:var(--bg-mid)">
+  <div class="container">
+    <p class="label text-accent reveal">Метод</p>
+    <h2 class="mt-16 reveal" style="--delay:0.1s">Система, а не &laquo;отдельные услуги&raquo;</h2>
+    <div class="timeline" id="timeline">
+      <div class="timeline__line"><div class="timeline__line-fill" id="timelineFill"></div></div>
+      <div class="timeline__step" data-step="0">
+        <div class="timeline__node"></div>
+        <p class="label timeline__period">Неделя 1–2</p>
+        <p class="timeline__title">Аудит</p>
+        <p class="timeline__desc">Каналы, CRM, конверсии, SLA, причины отказов. Полная картина за 2 недели.</p>
+      </div>
+      <div class="timeline__step" data-step="1">
+        <div class="timeline__node"></div>
+        <p class="label timeline__period">Неделя 2–3</p>
+        <p class="timeline__title">Стратегия</p>
+        <p class="timeline__desc">Карта узких мест, гипотезы роста, медиаплан с приоритетами.</p>
+      </div>
+      <div class="timeline__step" data-step="2">
+        <div class="timeline__node"></div>
+        <p class="label timeline__period">Месяц 1–3</p>
+        <p class="timeline__title">Исполнение</p>
+        <p class="timeline__desc">Тесты гипотез, еженедельные ретро, корректировка в реальном времени.</p>
+      </div>
+      <div class="timeline__step" data-step="3">
+        <div class="timeline__node"></div>
+        <p class="label timeline__period">90+ дней</p>
+        <p class="timeline__title">Масштаб</p>
+        <p class="timeline__desc">Стандартизация, подключение партнёров, масштабирование по каналам.</p>
+      </div>
+    </div>
+    <div class="section-badge" id="badge-method">&#10003; Метод изучен</div>
+  </div>
+</section>
+
+<!-- ===== CASES ===== -->
+<section id="cases">
+  <div class="container">
+    <p class="label text-accent reveal">Проекты</p>
+    <h2 class="mt-16 reveal" style="--delay:0.1s">Результаты в цифрах</h2>
+    <div class="cases__grid">
+      <!-- DreamHouse -->
+      <div class="card case-card reveal" style="--delay:0.15s" data-case>
+        <div class="case-card__header" onclick="toggleCase(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCase(this)}">
+          <div>
+            <span class="case-card__tag">Недвижимость &middot; 2 офиса</span>
+            <h3>DreamHouse</h3>
+          </div>
+          <button class="case-card__toggle">+</button>
+        </div>
+        <div class="case-card__body">
+          <div class="case-card__details">
+            <div class="case-card__row">
+              <span class="case-card__row-label">Задача</span>
+              <span>Выстроить маркетинг и продажи с нуля: 2 офиса, 2 РОПа без стандарта, 33 задачи без дедлайнов</span>
+            </div>
+            <div class="case-card__row">
+              <span class="case-card__row-label">Решение</span>
+              <span>Instagram с нуля до 12k подписчиков, запуск TG/Threads/Дзен, 5 команд SMM, KPI РОПов, выстраивание бренда, запуск приложения и сайта</span>
+            </div>
+            <div class="case-card__row">
+              <span class="case-card__row-label">Результат</span>
+              <span>1 000+ заявок через отдел продаж, единый стандарт, бренд компании с нуля</span>
+            </div>
+            <div class="case-card__metrics">
+              <div class="metric">
+                <div class="metric__value" data-count="12" data-suffix="k">0</div>
+                <div class="metric__label">подписчиков</div>
+              </div>
+              <div class="metric">
+                <div class="metric__value" data-count="1000" data-prefix="+">0</div>
+                <div class="metric__label">заявок</div>
+              </div>
+              <div class="metric">
+                <div class="metric__value" data-count="5">0</div>
+                <div class="metric__label">команд SMM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Ляриба Клуб -->
+      <div class="card case-card reveal" style="--delay:0.25s" data-case>
+        <div class="case-card__header" onclick="toggleCase(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCase(this)}">
+          <div>
+            <span class="case-card__tag">Ивенты &middot; Билеты</span>
+            <h3>Ляриба Клуб</h3>
+          </div>
+          <button class="case-card__toggle">+</button>
+        </div>
+        <div class="case-card__body">
+          <div class="case-card__details">
+            <div class="case-card__row">
+              <span class="case-card__row-label">Задача</span>
+              <span>Встроить маркетинг-систему для продажи билетов на ивенты — без инсты основателя, своими ресурсами</span>
+            </div>
+            <div class="case-card__row">
+              <span class="case-card__row-label">Решение</span>
+              <span>Разные методы продвижения: воронка продаж, контент-стратегия, работа с брендом основателя. Проверил систему на 4–5 ивентах</span>
+            </div>
+            <div class="case-card__row">
+              <span class="case-card__row-label">Результат</span>
+              <span>Sold out на ивентах, контент набрал 1 млн+ просмотров</span>
+            </div>
+            <div class="case-card__metrics">
+              <div class="metric">
+                <div class="metric__value text-success" style="font-size:1.25rem">SOLD OUT</div>
+                <div class="metric__label">на ивентах</div>
+              </div>
+              <div class="metric">
+                <div class="metric__value" data-count="5">0</div>
+                <div class="metric__label">ивентов</div>
+              </div>
+              <div class="metric">
+                <div class="metric__value" data-count="1" data-suffix="М+">0</div>
+                <div class="metric__label">просмотров</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Mini cards -->
+    <div class="cases__mini">
+      <div class="card mini-card reveal" style="--delay:0.35s">
+        <div class="mini-card__title">Айкрафт Оптика</div>
+        <div class="mini-card__desc">Коммерческий директор: открытие салона, обучение руководителей</div>
+      </div>
+      <div class="card mini-card reveal" style="--delay:0.4s">
+        <div class="mini-card__title">Trip Cars</div>
+        <div class="mini-card__desc">Маркетинг и комьюнити для автопарка 100+ авто</div>
+      </div>
+      <div class="card mini-card reveal" style="--delay:0.45s">
+        <div class="mini-card__title">Сервисный центр</div>
+        <div class="mini-card__desc">Перезапуск: лидогенерация, телефония, оформление</div>
+      </div>
+      <div class="card mini-card reveal" style="--delay:0.5s">
+        <div class="mini-card__title">Этно Вилла</div>
+        <div class="mini-card__desc">Участие в запуске проекта в рамках The Group</div>
+      </div>
+    </div>
+    <div class="section-badge" id="badge-cases">&#10003; Кейсы проверены</div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" style="background:var(--bg-mid)">
+  <div class="container">
+    <p class="label text-accent reveal">7+ лет в маркетинге и продажах</p>
+    <h2 class="mt-16 reveal" style="--delay:0.1s">Опыт, который стоит за&nbsp;методом</h2>
+
+    <div class="exp-timeline">
+
+      <div class="exp-item reveal" style="--delay:0.1s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">The Group</span>
+          <span class="exp-item__role">Маркетинг и продажи</span>
+          <span class="exp-item__period">3 года</span>
+        </div>
+        <p class="exp-item__desc">Полный цикл маркетинга для холдинга: запуск проекта Этно Вилла, выстраивание отдела продаж, CRM-интеграции. Работа с 5 командами SMM, РОПами и руководителями.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">CRM</span>
+          <span class="exp-item__tag">SMM</span>
+          <span class="exp-item__tag">Продажи</span>
+          <span class="exp-item__tag">Запуски</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.15s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">Ляриба Клуб</span>
+          <span class="exp-item__role">Маркетинг-система</span>
+        </div>
+        <p class="exp-item__desc">Выстроил маркетинг-систему для продажи билетов на мероприятия. Солд-аут без инсты Мурада — своими ресурсами и его брендом.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">Ивенты</span>
+          <span class="exp-item__tag">Sold out</span>
+          <span class="exp-item__tag">Воронка продаж</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.2s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">DreamHouse</span>
+          <span class="exp-item__role">Маркетинг + продажи</span>
+        </div>
+        <p class="exp-item__desc">Недвижимость: Instagram с нуля до 12 000 подписчиков и 1 000+ заявок. Запуск TG, Threads, Яндекс.Дзен. Работа с 2 офисами и РОПами, выстраивание бренда, запуск приложения и сайта.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">Instagram</span>
+          <span class="exp-item__tag">12k подписчиков</span>
+          <span class="exp-item__tag">1000+ заявок</span>
+          <span class="exp-item__tag">Бренд</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.25s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">Trip Cars</span>
+          <span class="exp-item__role">Маркетинг, комьюнити</span>
+        </div>
+        <p class="exp-item__desc">Маркетинг для автопарка 100+ авто. Работа с комьюнити, привлечение клиентов, выстраивание каналов.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">100+ авто</span>
+          <span class="exp-item__tag">Комьюнити</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.3s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">Айкрафт Оптика</span>
+          <span class="exp-item__role">Коммерческий директор</span>
+        </div>
+        <p class="exp-item__desc">Коммерческий директор по Махачкале. Открытие салона, маркетинг, продажи, обучение и вывод руководителей.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">Открытие салона</span>
+          <span class="exp-item__tag">Обучение</span>
+          <span class="exp-item__tag">Управление</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.35s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">Сервисный центр</span>
+          <span class="exp-item__role">Перезапуск</span>
+        </div>
+        <p class="exp-item__desc">Полный перезапуск: заливка лидов, оформление помещения, телефония, работа с директором. Вывод на поток.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">Лидогенерация</span>
+          <span class="exp-item__tag">Телефония</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.4s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">Real2 + Авеню</span>
+          <span class="exp-item__role">Курирование</span>
+        </div>
+        <p class="exp-item__desc">Магазин электроники Real2 и курирование барбершопа Авеню. Маркетинг, продажи, операционка.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">Ритейл</span>
+          <span class="exp-item__tag">Барбершоп</span>
+        </div>
+      </div>
+
+      <div class="exp-item reveal" style="--delay:0.45s">
+        <div class="exp-item__dot"></div>
+        <div class="exp-item__header">
+          <span class="exp-item__company">Багувикс</span>
+          <span class="exp-item__role">Маркетинг</span>
+        </div>
+        <p class="exp-item__desc">Клуб саморазвития и БАДы/витамины. Маркетинг и выстраивание продаж.</p>
+        <div class="exp-item__tags">
+          <span class="exp-item__tag">Клуб</span>
+          <span class="exp-item__tag">E-commerce</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="exp-stats">
+      <div class="card exp-stat reveal" style="--delay:0.15s">
+        <div class="exp-stat__value" data-count="10">0</div>
+        <div class="exp-stat__label">проектов</div>
+      </div>
+      <div class="card exp-stat reveal" style="--delay:0.25s">
+        <div class="exp-stat__value" data-count="5">0</div>
+        <div class="exp-stat__label">команд SMM</div>
+      </div>
+      <div class="card exp-stat reveal" style="--delay:0.35s">
+        <div class="exp-stat__value" data-count="1000" data-prefix="+">0</div>
+        <div class="exp-stat__label">заявок / проект</div>
+      </div>
+      <div class="card exp-stat reveal" style="--delay:0.45s">
+        <div class="exp-stat__value" data-count="7">0</div>
+        <div class="exp-stat__label">лет опыта</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKAGES ===== -->
+<section id="packages" style="background:var(--bg-mid)">
+  <div class="container">
+    <p class="label text-accent reveal">Пакеты</p>
+    <h2 class="mt-16 reveal" style="--delay:0.1s">Выберите свой уровень</h2>
+    <div class="packages__grid">
+      <!-- Foundation -->
+      <div class="card package-card reveal" style="--delay:0.15s">
+        <div class="package-card__name">Foundation Sprint</div>
+        <div class="package-card__price">от 180k ₽ <span>/мес</span></div>
+        <div class="package-card__desc">Хаос в лидах &rarr; порядок за 90 дней. Аудит воронки, настройка CRM, SLA, первые быстрые победы.</div>
+      </div>
+      <!-- Revenue Growth -->
+      <div class="card package-card package-card--featured reveal" style="--delay:0.25s">
+        <span class="package-card__recommend">Рекомендуем</span>
+        <div class="package-card__name">Revenue Growth</div>
+        <div class="package-card__price">от 300k ₽ <span>/мес</span></div>
+        <div class="package-card__desc">Предсказуемая экономика роста. Полный цикл: аудит, стратегия, исполнение, еженедельные ретро.</div>
+      </div>
+      <!-- Scale Partner -->
+      <div class="card package-card reveal" style="--delay:0.35s">
+        <div class="package-card__name">Scale Partner</div>
+        <div class="package-card__price">от 500k ₽ <span>/мес</span></div>
+        <div class="package-card__desc">Масштабирование на 3+ филиала. Стандартизация процессов, партнёры, системный рост.</div>
+      </div>
+    </div>
+    <p class="text-center text-dim mt-32 reveal" style="--delay:0.45s">Не знаете какой пакет? <a href="#quiz-section" class="text-accent" style="text-decoration:underline">Пройдите диагностику</a></p>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz-section">
+  <div class="container">
+    <p class="label text-accent text-center reveal">Интерактив</p>
+    <h2 class="mt-16 text-center reveal" style="--delay:0.1s">Диагностика бизнеса</h2>
+    <p class="text-center text-dim mt-16 reveal" style="--delay:0.15s">5 вопросов — персональная рекомендация</p>
+
+    <div class="quiz reveal" style="--delay:0.2s" id="quiz">
+      <!-- Progress -->
+      <div class="quiz__progress" id="quizProgress">
+        <div class="quiz__progress-step" data-qstep="0"></div>
+        <div class="quiz__progress-step" data-qstep="1"></div>
+        <div class="quiz__progress-step" data-qstep="2"></div>
+        <div class="quiz__progress-step" data-qstep="3"></div>
+        <div class="quiz__progress-step" data-qstep="4"></div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="quiz__question quiz__question--active" data-q="0">
+        <p class="quiz__q-number">Вопрос 1 из 5</p>
+        <p class="quiz__q-text">Как быстро команда отвечает на входящий лид?</p>
+        <div class="quiz__options">
+          <button class="quiz__option" data-points="9" onclick="quizAnswer(this)">Менее 10 минут</button>
+          <button class="quiz__option" data-points="5" onclick="quizAnswer(this)">10–60 минут</button>
+          <button class="quiz__option" data-points="1" onclick="quizAnswer(this)">Часы или не отслеживаем</button>
+        </div>
+      </div>
+      <!-- Q2 -->
+      <div class="quiz__question" data-q="1">
+        <p class="quiz__q-number">Вопрос 2 из 5</p>
+        <p class="quiz__q-text">Есть ли CRM с обязательными полями?</p>
+        <div class="quiz__options">
+          <button class="quiz__option" data-points="9" onclick="quizAnswer(this)">Да, всё заполняется</button>
+          <button class="quiz__option" data-points="5" onclick="quizAnswer(this)">Есть, но заполняют слабо</button>
+          <button class="quiz__option" data-points="1" onclick="quizAnswer(this)">Нет CRM / Excel</button>
+        </div>
+      </div>
+      <!-- Q3 -->
+      <div class="quiz__question" data-q="2">
+        <p class="quiz__q-number">Вопрос 3 из 5</p>
+        <p class="quiz__q-text">Знаете ли вы CAC по каналам?</p>
+        <div class="quiz__options">
+          <button class="quiz__option" data-points="9" onclick="quizAnswer(this)">Да, считаем по каждому</button>
+          <button class="quiz__option" data-points="5" onclick="quizAnswer(this)">Примерно знаем</button>
+          <button class="quiz__option" data-points="1" onclick="quizAnswer(this)">Не считаем</button>
+        </div>
+      </div>
+      <!-- Q4 -->
+      <div class="quiz__question" data-q="3">
+        <p class="quiz__q-number">Вопрос 4 из 5</p>
+        <p class="quiz__q-text">Есть ли еженедельный ритм пересмотра метрик?</p>
+        <div class="quiz__options">
+          <button class="quiz__option" data-points="9" onclick="quizAnswer(this)">Да, каждую неделю</button>
+          <button class="quiz__option" data-points="5" onclick="quizAnswer(this)">Иногда смотрим</button>
+          <button class="quiz__option" data-points="1" onclick="quizAnswer(this)">Нет регулярного ритма</button>
+        </div>
+      </div>
+      <!-- Q5 -->
+      <div class="quiz__question" data-q="4">
+        <p class="quiz__q-number">Вопрос 5 из 5</p>
+        <p class="quiz__q-text">Какая доля лидов приходит системно (не сарафан)?</p>
+        <div class="quiz__options">
+          <button class="quiz__option" data-points="9" onclick="quizAnswer(this)">Более 50%</button>
+          <button class="quiz__option" data-points="5" onclick="quizAnswer(this)">20–50%</button>
+          <button class="quiz__option" data-points="1" onclick="quizAnswer(this)">Почти всё — сарафан</button>
+        </div>
+      </div>
+
+      <!-- Computing -->
+      <div class="quiz__computing" id="quizComputing">
+        <div class="quiz__spinner"></div>
+        <p class="quiz__computing-text">Анализируем ответы...</p>
+      </div>
+
+      <!-- Result -->
+      <div class="quiz__result" id="quizResult">
+        <div class="quiz__result-score" id="quizScore">0</div>
+        <div class="quiz__result-label" id="quizLabel"></div>
+        <div class="quiz__result-desc" id="quizDesc"></div>
+        <div class="quiz__result-rec" id="quizRec"></div>
+        <a href="https://t.me/rasidkelemetov" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Записаться на диагностику</a>
+      </div>
+    </div>
+    <div class="section-badge text-center" id="badge-quiz" style="display:block;margin:24px auto 0;width:fit-content">&#10003; Диагностика пройдена</div>
+  </div>
+</section>
+
+<!-- ===== TOOLS ===== -->
+<section id="tools" style="background:var(--bg-mid)">
+  <div class="container">
+    <p class="label text-accent reveal">Что под капотом</p>
+    <h2 class="mt-16 reveal" style="--delay:0.1s">Инструменты и технологии</h2>
+    <div class="tools__grid">
+      <span class="tool-pill reveal" style="--delay:0.05s">Битрикс24</span>
+      <span class="tool-pill reveal" style="--delay:0.1s">amoCRM</span>
+      <span class="tool-pill reveal" style="--delay:0.15s">Google Analytics</span>
+      <span class="tool-pill reveal" style="--delay:0.2s">Яндекс.Метрика</span>
+      <span class="tool-pill reveal" style="--delay:0.25s">Telegram-боты</span>
+      <span class="tool-pill reveal" style="--delay:0.3s">Notion API</span>
+      <span class="tool-pill reveal" style="--delay:0.35s">Next.js</span>
+      <span class="tool-pill reveal" style="--delay:0.4s">React</span>
+      <span class="tool-pill reveal" style="--delay:0.45s">Node.js</span>
+      <span class="tool-pill reveal" style="--delay:0.5s">Python</span>
+      <span class="tool-pill reveal" style="--delay:0.55s">Google Sheets API</span>
+      <span class="tool-pill reveal" style="--delay:0.6s">Figma</span>
+      <span class="tool-pill reveal" style="--delay:0.65s">Контент-стратегия</span>
+      <span class="tool-pill reveal" style="--delay:0.7s">Unit-экономика</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta" id="final-cta">
+  <div class="glow-orb glow-orb--gold"></div>
+  <div class="container">
+    <h2 class="display final-cta__title reveal">Следующий шаг —<br>бесплатная диагностика</h2>
+    <p class="final-cta__text reveal" style="--delay:0.15s">За 45 минут разберём вашу воронку, найдём 3 точки роста. Без обязательств.</p>
+    <div class="reveal" style="--delay:0.3s">
+      <a href="https://t.me/rasidkelemetov" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--pulse">Записаться на диагностику</a>
+    </div>
+    <div class="final-cta__badges mt-40 reveal" style="--delay:0.45s">
+      <span class="final-cta__badge-item" data-fbadge="0">Проблема опознана</span>
+      <span class="final-cta__badge-item" data-fbadge="1">Метод изучен</span>
+      <span class="final-cta__badge-item" data-fbadge="2">Кейсы проверены</span>
+      <span class="final-cta__badge-item" data-fbadge="3">Диагностика пройдена</span>
+      <span class="final-cta__badge-item" data-fbadge="4">Финалист</span>
+    </div>
+    <div class="section-badge" id="badge-finalist" style="display:block;margin:24px auto 0;width:fit-content">&#10003; Финалист</div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    Расид Келеметов &middot; RevOps-стратег &middot; <a href="https://t.me/rasidkelemetov" target="_blank" rel="noopener noreferrer">Telegram</a> &middot; &copy; 2026
+  </div>
+</footer>
+
+<!-- ===== BADGE OVERLAY ===== -->
+<div class="badge-overlay" id="badgeOverlay">
+  <span class="badge-overlay__icon">&#9733;</span>
+  <span id="badgeOverlayText"></span>
+</div>
+
+<!-- ===== CONFETTI ===== -->
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+/* ===== SCROLL-DRIVEN ANIMATIONS ===== */
+(function(){
+  'use strict';
+
+  /* --- Reveal Observer --- */
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('reveal--visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.15});
+  reveals.forEach(function(el){revealObs.observe(el)});
+
+  /* --- Nav scroll --- */
+  var nav = document.getElementById('nav');
+  var progressFill = document.getElementById('progressFill');
+  var progressLevel = document.getElementById('progressLevel');
+  var lastScroll = 0;
+  var ticking = false;
+
+  function onScroll(){
+    if(!ticking){
+      requestAnimationFrame(function(){
+        var scrollY = window.scrollY;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = Math.min(scrollY / docH * 100, 100);
+
+        // Nav blur
+        if(scrollY > 100){
+          nav.classList.add('nav--scrolled');
+          progressLevel.classList.add('progress-bar__level--visible');
+        } else {
+          nav.classList.remove('nav--scrolled');
+          progressLevel.classList.remove('progress-bar__level--visible');
+        }
+
+        // Progress bar
+        progressFill.style.width = pct + '%';
+
+        // Levels
+        var level = 'Знакомство';
+        if(pct > 75) level = 'Готово к росту';
+        else if(pct > 50) level = 'Результаты';
+        else if(pct > 25) level = 'Метод';
+        progressLevel.textContent = level;
+
+        lastScroll = scrollY;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* --- Timeline activation --- */
+  var steps = document.querySelectorAll('.timeline__step');
+  var timelineFill = document.getElementById('timelineFill');
+  var activeSteps = 0;
+
+  var timelineObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('timeline__step--active');
+        activeSteps++;
+        if(timelineFill){
+          timelineFill.style.height = (activeSteps / steps.length * 100) + '%';
+        }
+        timelineObs.unobserve(e.target);
+
+        // Badge after all steps visible
+        if(activeSteps >= steps.length){
+          earnBadge(1, 'Метод изучен');
+        }
+      }
+    });
+  },{threshold:0.3});
+  steps.forEach(function(s){timelineObs.observe(s)});
+
+  /* --- Section badge triggers --- */
+  var problemSection = document.getElementById('problems');
+  var sectionObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && e.target.id === 'problems'){
+        earnBadge(0, 'Проблема опознана');
+        sectionObs.unobserve(e.target);
+      }
+      if(e.isIntersecting && e.target.id === 'final-cta'){
+        earnBadge(4, 'Финалист');
+        sectionObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  sectionObs.observe(document.getElementById('problems'));
+  sectionObs.observe(document.getElementById('final-cta'));
+
+  /* --- Animated counters --- */
+  var counterEls = document.querySelectorAll('[data-count]');
+  var counterObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        animateCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.5});
+  counterEls.forEach(function(el){counterObs.observe(el)});
+
+  function easeOutExpo(t){
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function animateCounter(el){
+    var target = parseInt(el.getAttribute('data-count'),10);
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1500;
+    var start = performance.now();
+
+    function tick(now){
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var val = Math.round(easeOutExpo(progress) * target);
+      el.textContent = prefix + val + suffix;
+      if(progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* --- Parallax glow orbs (desktop only) --- */
+  if(window.innerWidth >= 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var orbs = document.querySelectorAll('.glow-orb');
+    var pTicking = false;
+    window.addEventListener('scroll', function(){
+      if(!pTicking){
+        requestAnimationFrame(function(){
+          var scrollY = window.scrollY;
+          orbs.forEach(function(orb){
+            orb.style.transform = 'translateY(' + (scrollY * 0.08) + 'px)';
+          });
+          pTicking = false;
+        });
+        pTicking = true;
+      }
+    },{passive:true});
+  }
+
+})();
+
+/* ===== CASE CARDS ===== */
+function toggleCase(header){
+  var card = header.closest('.case-card');
+  card.classList.toggle('case-card--open');
+
+  // Trigger counter animation for newly opened cards
+  if(card.classList.contains('case-card--open')){
+    var counters = card.querySelectorAll('[data-count]');
+    counters.forEach(function(el){
+      if(!el.dataset.animated){
+        el.dataset.animated = '1';
+        animateCaseCounter(el);
+      }
+    });
+    earnBadge(2, 'Кейсы проверены');
+  }
+}
+
+function animateCaseCounter(el){
+  var target = parseInt(el.getAttribute('data-count'),10);
+  var prefix = el.getAttribute('data-prefix') || '';
+  var suffix = el.getAttribute('data-suffix') || '';
+  var duration = 1200;
+  var start = performance.now();
+
+  function easeOut(t){return t===1?1:1-Math.pow(2,-10*t)}
+  function tick(now){
+    var p = Math.min((now-start)/duration,1);
+    el.textContent = prefix + Math.round(easeOut(p)*target) + suffix;
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ===== QUIZ ===== */
+var quizState = {current:0, score:0, answers:[]};
+
+function quizAnswer(btn){
+  var points = parseInt(btn.getAttribute('data-points'),10);
+  quizState.score += points;
+  quizState.answers.push(points);
+
+  // Highlight selection
+  btn.classList.add('quiz__option--selected');
+
+  // Disable all options in current question
+  var options = btn.parentElement.querySelectorAll('.quiz__option');
+  options.forEach(function(o){o.disabled=true});
+
+  setTimeout(function(){
+    quizState.current++;
+    if(quizState.current < 5){
+      // Show next question
+      var questions = document.querySelectorAll('.quiz__question');
+      questions.forEach(function(q){q.classList.remove('quiz__question--active')});
+      questions[quizState.current].classList.add('quiz__question--active');
+
+      // Update progress
+      updateQuizProgress();
+    } else {
+      // Show computing
+      document.querySelectorAll('.quiz__question').forEach(function(q){q.classList.remove('quiz__question--active')});
+      var computing = document.getElementById('quizComputing');
+      computing.classList.add('quiz__computing--visible');
+      updateQuizProgress();
+
+      setTimeout(function(){
+        computing.classList.remove('quiz__computing--visible');
+        showQuizResult();
+      }, 1500);
+    }
+  }, 400);
+}
+
+function updateQuizProgress(){
+  var steps = document.querySelectorAll('.quiz__progress-step');
+  steps.forEach(function(s,i){
+    s.classList.toggle('quiz__progress-step--done', i < quizState.current);
+    s.classList.toggle('quiz__progress-step--active', i === quizState.current);
+  });
+}
+
+function showQuizResult(){
+  var result = document.getElementById('quizResult');
+  var score = quizState.score;
+
+  document.getElementById('quizScore').textContent = score + '/45';
+
+  var label, desc, rec;
+  if(score >= 37){
+    label = 'Отличная база!';
+    desc = 'У вас уже есть фундамент. Пора масштабировать.';
+    rec = 'Рекомендация: Revenue Growth или Scale Partner — вы готовы к системному росту.';
+  } else if(score >= 21){
+    label = 'Есть потенциал';
+    desc = 'Основные процессы на месте, но есть узкие места, которые тормозят рост.';
+    rec = 'Рекомендация: Foundation Sprint — закроем пробелы за 90 дней и выйдем на предсказуемый рост.';
+  } else {
+    label = 'Критичные узкие места';
+    desc = 'Воронка теряет деньги на каждом этапе. Нужна срочная диагностика.';
+    rec = 'Рекомендация: срочно записывайтесь на бесплатную диагностику — каждая неделя промедления стоит выручки.';
+  }
+
+  document.getElementById('quizLabel').textContent = label;
+  document.getElementById('quizDesc').textContent = desc;
+  document.getElementById('quizRec').textContent = rec;
+
+  result.classList.add('quiz__result--visible');
+  earnBadge(3, 'Диагностика пройдена');
+}
+
+/* ===== BADGE SYSTEM ===== */
+var badges = [false, false, false, false, false];
+var badgeNames = ['Проблема опознана','Метод изучен','Кейсы проверены','Диагностика пройдена','Финалист'];
+
+function earnBadge(index, text){
+  if(badges[index]) return;
+  badges[index] = true;
+
+  // Update nav dots
+  var dot = document.querySelector('.nav__badge-dot[data-badge="'+index+'"]');
+  if(dot) dot.classList.add('nav__badge-dot--earned');
+
+  // Update section badge
+  var sectionBadges = {
+    0: 'badge-problems',
+    1: 'badge-method',
+    2: 'badge-cases',
+    3: 'badge-quiz',
+    4: 'badge-finalist'
+  };
+  var sb = document.getElementById(sectionBadges[index]);
+  if(sb) sb.classList.add('section-badge--visible');
+
+  // Update final CTA badges
+  var fb = document.querySelector('[data-fbadge="'+index+'"]');
+  if(fb) fb.classList.add('final-cta__badge-item--earned');
+
+  // Show overlay (cancel previous timer to avoid race)
+  var overlay = document.getElementById('badgeOverlay');
+  document.getElementById('badgeOverlayText').textContent = text;
+  if(earnBadge._timer) clearTimeout(earnBadge._timer);
+  overlay.classList.add('badge-overlay--visible');
+  earnBadge._timer = setTimeout(function(){
+    overlay.classList.remove('badge-overlay--visible');
+    earnBadge._timer = null;
+  }, 2500);
+
+  // Check if all badges earned
+  if(badges.every(function(b){return b})){
+    setTimeout(launchConfetti, 500);
+  }
+}
+
+/* ===== CONFETTI ===== */
+function launchConfetti(){
+  var container = document.getElementById('confetti');
+  container.classList.add('confetti-container--active');
+
+  var colors = ['#c4a35a','#64d2a3','#f87171','#60a5fa','#e8eaee','#fbbf24'];
+  for(var i=0; i<60; i++){
+    var piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100 + '%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.width = (6 + Math.random()*8) + 'px';
+    piece.style.height = (6 + Math.random()*8) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.setProperty('--fall-duration', (2 + Math.random()*2) + 's');
+    piece.style.animationDelay = Math.random()*1.5 + 's';
+    container.appendChild(piece);
+  }
+
+  setTimeout(function(){
+    container.classList.remove('confetti-container--active');
+    container.innerHTML = '';
+  }, 5000);
+}
+</script>
+</body>
+</html>
